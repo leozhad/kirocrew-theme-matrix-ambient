@@ -54,3 +54,17 @@
   box-shadow: 0 0 10px rgba(178, 255, 254, 0.35);
   border-radius: 2px;
 }
+
+/* Phone layout (Kiro Crew's own 767px breakpoint): keep the composer clear of
+ * the round "Mute theme sounds" button. In a Bot's chat Kiro Crew pins that
+ * button to the bottom-right corner (16px in, plus the safe area), right where
+ * the send button is. A pack cannot move the button itself (it is not one of
+ * the allowlisted hooks), so the composer gives up a 64px gutter on the right
+ * instead: send and voice move left, the button sits beside the box, and its
+ * 46px tap area stays clear. Desktop (768px and wider) is unchanged. */
+@media (max-width: 767px) {
+  [data-theme="custom-leozh-matrix-ambient-dark"] .input-area,
+  [data-theme="custom-leozh-matrix-ambient-light"] .input-area {
+    padding-right: calc(64px + env(safe-area-inset-right, 0px));
+  }
+}

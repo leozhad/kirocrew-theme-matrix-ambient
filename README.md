@@ -113,6 +113,11 @@ In dark mode, fenced code blocks are shown in one green, like a monochrome CRT. 
 
 - **Fixed colors.** The Settings section icon tiles and the glass search bar keep fixed colors.
 - **Reduced motion.** The thinking cursor holds still and no sound plays when the OS asks for reduced motion.
+- **The mute button.** Kiro Crew draws the round "Mute theme sounds" button itself, and a pack cannot move it. On a phone, in a Bot's chat, Kiro Crew pins it to the bottom-right corner, over the send button. So on screens up to 767px wide the pack gives the composer a 64px gutter on the right, and the button sits there instead. In a plain chat the button sits above the composer, so that gutter stays empty.
+
+## Changelog
+
+- **2026-12-17.** Phone layout: the composer leaves a 64px gutter on the right, so the "Mute theme sounds" button no longer covers the send button in a Bot's chat. Desktop (768px and wider) is unchanged.
 
 ## Credits and licenses
 

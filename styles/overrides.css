@@ -49,10 +49,37 @@
   caret-shape: block;
 }
 
-/* Inverse video: the primary action is the cursor block itself. */
+/* Inverse video: the primary action is the cursor block itself.
+ *
+ * In the composer the block softens its corners to 8px. A one-line composer
+ * is a pill whose ends are half circles (46px tall, 23px radius), and Send
+ * sits at the centre of the right one. A 32px block with 2px corners reaches
+ * 21.8px from that centre, 0.2px inside the 22px rim, so on an iPhone its
+ * corners touch the rim. 8px corners reach 19.3px and leave a clear gap.
+ * The scoper keeps no descendant selectors, so the composer hands the radius
+ * down as an inherited custom property instead; every other primary button
+ * has no such property and keeps the 2px fallback. */
+[data-theme="custom-leozh-matrix-ambient-dark"] .input-area {
+  --matrix-composer-block-radius: 8px;
+}
+
 [data-theme="custom-leozh-matrix-ambient-dark"] button.primary {
   box-shadow: 0 0 10px rgba(178, 255, 254, 0.35);
-  border-radius: 2px;
+  border-radius: var(--matrix-composer-block-radius, 2px);
+}
+
+/* Phone layout (Kiro Crew's own 767px breakpoint): keep the composer clear of
+ * the round "Mute theme sounds" button. In a Bot's chat Kiro Crew pins that
+ * button to the bottom-right corner (16px in, plus the safe area), right where
+ * the send button is. A pack cannot move the button itself (it is not one of
+ * the allowlisted hooks), so the composer gives up a 64px gutter on the right
+ * instead: send and voice move left, the button sits beside the box, and its
+ * 46px tap area stays clear. Desktop (768px and wider) is unchanged. */
+@media (max-width: 767px) {
+  [data-theme="custom-leozh-matrix-ambient-dark"] .input-area,
+  [data-theme="custom-leozh-matrix-ambient-light"] .input-area {
+    padding-right: calc(64px + env(safe-area-inset-right, 0px));
+  }
 }
 
 /* Phone layout (Kiro Crew's own 767px breakpoint): keep the composer clear of
